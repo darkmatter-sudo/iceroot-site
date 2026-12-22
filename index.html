@@ -23,7 +23,8 @@ a{color:#7DE3F4;text-decoration:none}a:hover{color:#B9F1FA;text-decoration:under
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; background: #07090D; color: #E8EDF2; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<canvas id="lens" aria-hidden="true" style="position: fixed; inset: 0; z-index: 0; pointer-events: none"></canvas>
+<div style="position: relative; z-index: 1; min-height: 100vh; background: transparent; color: #E8EDF2; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
 <header style="max-width: 1160px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <a href="#top" style="display: flex; align-items: center; gap: 12px; color: #E8EDF2; text-decoration: none">
@@ -39,31 +40,32 @@ a{color:#7DE3F4;text-decoration:none}a:hover{color:#B9F1FA;text-decoration:under
 </header>
 
 <section id="top" style="max-width: 1160px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-direction: column; gap: 28px">
-<div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid #1F2A36; border-radius: 999px; font-size: 14px; color: #B8C4CF; background: #0D1219">
+<div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid #1F2A36; border-radius: 999px; font-size: 14px; color: #B8C4CF; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)">
 <span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #5EE6A8" aria-hidden="true"></span>
 Active validator · IceRoot public testnet
 </div>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(48px, 8vw, 104px); line-height: 0.98; letter-spacing: -0.04em; max-width: 960px">The part of the network you don’t see.</h1>
 <p style="margin: 0; max-width: 680px; font-size: 20px; color: #B8C4CF">darkmatter is an independent validator on IceRoot, the post-quantum Layer 1. Every block it signs uses ML-DSA-65. Quiet, steady, one slot per round.</p>
+<p style="margin: 0; font-size: 14px; color: #8794A1; max-width: 560px">Move your cursor, or drag a finger. Dark matter can’t be seen, only measured by how it bends the light behind it. That warp is it.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
 <a href="#vote" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 10px; background: #7DE3F4; color: #04121A; font-weight: 600; text-decoration: none">Vote for darkmatter</a>
 <a href="https://scan.iceroot.com" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 10px; border: 1px solid #2A3644; color: #E8EDF2; font-weight: 500; text-decoration: none">Open the explorer</a>
 </div>
 </section>
 
-<section id="stats" aria-labelledby="stats-h" style="border-top: 1px solid #141C25; border-bottom: 1px solid #141C25; background: #0A0E14">
+<section id="stats" aria-labelledby="stats-h" style="border-top: 1px solid #141C25; border-bottom: 1px solid #141C25; background: rgba(10,14,20,0.62)">
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
 <h2 id="stats-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -0.02em">On chain</h2>
 <span style="font-size: 14px; color: #8794A1">Snapshot 20 Dec 2026 · live figures on the explorer</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
-<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219"><div style="font-size: 14px; color: #8794A1">Rank</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">#18</div><div style="font-size: 14px; color: #8794A1">of 53 seats</div></div>
-<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219"><div style="font-size: 14px; color: #8794A1">Voters</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">257</div><div style="font-size: 14px; color: #8794A1">565 ROOT vote weight</div></div>
-<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219"><div style="font-size: 14px; color: #8794A1">Forging</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">1 / round</div><div style="font-size: 14px; color: #8794A1">every assigned slot, 8 s blocks</div></div>
-<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219"><div style="font-size: 14px; color: #8794A1">Node</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">v0.2.0</div><div style="font-size: 14px; color: #8794A1">auto-updates to signed releases</div></div>
+<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><div style="font-size: 14px; color: #8794A1">Rank</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">#18</div><div style="font-size: 14px; color: #8794A1">of 53 seats</div></div>
+<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><div style="font-size: 14px; color: #8794A1">Voters</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">257</div><div style="font-size: 14px; color: #8794A1">565 ROOT vote weight</div></div>
+<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><div style="font-size: 14px; color: #8794A1">Forging</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">1 / round</div><div style="font-size: 14px; color: #8794A1">every assigned slot, 8 s blocks</div></div>
+<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><div style="font-size: 14px; color: #8794A1">Node</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">v0.2.0</div><div style="font-size: 14px; color: #8794A1">auto-updates to signed releases</div></div>
 </div>
-<div style="padding: 20px 24px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219; display: flex; flex-direction: column; gap: 6px">
+<div style="padding: 20px 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 14px; color: #8794A1">Validator address</span>
 <code style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #7DE3F4; word-break: break-all; user-select: all">tice1zsa4ctq7zzm50d26jjfmp5flytjm0csy25yvt4gxvp2k9pflq6jqd3nq8u</code>
 </div>
@@ -76,45 +78,45 @@ Active validator · IceRoot public testnet
 <p style="margin: 0; color: #B8C4CF">Votes elect the 53 validators that produce IceRoot’s blocks. Voting locks nothing: your vote weight is simply your liquid ROOT, and you can change it any time.</p>
 </div>
 <ol style="flex: 999 1 520px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px">
-<li style="display: flex; gap: 20px; padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #7DE3F4; color: #7DE3F4; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">1</span><div><strong style="color: #E8EDF2">Open your IceRoot wallet’s vote screen.</strong><div style="color: #B8C4CF">Desktop, mobile or browser wallet, or your own SDK tool.</div></div></li>
-<li style="display: flex; gap: 20px; padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #7DE3F4; color: #7DE3F4; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">2</span><div><strong style="color: #E8EDF2">Add darkmatter to your picks.</strong><div style="color: #B8C4CF">A vote names 20 to 53 validators, at most 5% to each. Check the address matches the one above.</div></div></li>
-<li style="display: flex; gap: 20px; padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #7DE3F4; color: #7DE3F4; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">3</span><div><strong style="color: #E8EDF2">Review and sign.</strong><div style="color: #B8C4CF">The fee is a few hundredths of a ROOT. Your weight counts from the next round.</div></div></li>
+<li style="display: flex; gap: 20px; padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #7DE3F4; color: #7DE3F4; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">1</span><div><strong style="color: #E8EDF2">Open your IceRoot wallet’s vote screen.</strong><div style="color: #B8C4CF">Desktop, mobile or browser wallet, or your own SDK tool.</div></div></li>
+<li style="display: flex; gap: 20px; padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #7DE3F4; color: #7DE3F4; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">2</span><div><strong style="color: #E8EDF2">Add darkmatter to your picks.</strong><div style="color: #B8C4CF">A vote names 20 to 53 validators, at most 5% to each. Check the address matches the one above.</div></div></li>
+<li style="display: flex; gap: 20px; padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><span style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #7DE3F4; color: #7DE3F4; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">3</span><div><strong style="color: #E8EDF2">Review and sign.</strong><div style="color: #B8C4CF">The fee is a few hundredths of a ROOT. Your weight counts from the next round.</div></div></li>
 </ol>
 </section>
 
-<section id="ops" aria-labelledby="ops-h" style="border-top: 1px solid #141C25; background: #0A0E14">
+<section id="ops" aria-labelledby="ops-h" style="border-top: 1px solid #141C25; background: rgba(10,14,20,0.62)">
 <div style="max-width: 1160px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
 <h2 id="ops-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em">How darkmatter runs</h2>
 <p style="margin: 0; color: #B8C4CF">Boring by design. Every choice below exists to keep the slot signed and the keys out of reach.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219; display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Three keys, three jobs</h3>
 <p style="margin: 0; color: #B8C4CF; font-size: 16px">The account key never touches a server. The consensus key lives only in the forger, sealed with Argon2id. The relay holds just its node key.</p>
 </div>
-<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219; display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Updates within 30 minutes</h3>
 <p style="margin: 0; color: #B8C4CF; font-size: 16px">A timer installs each GPG-verified Heartwood release as soon as it ships, then restarts the relay and the forger in order, so no activation height slips by.</p>
 </div>
-<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219; display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Watched, not hoped</h3>
 <p style="margin: 0; color: #B8C4CF; font-size: 16px">Health checks cover sync, finality lag, attestations, the last forged block, disk and clock. Restarts so far: zero.</p>
 </div>
-<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219; display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"></path><path d="M8 6l-6 6 6 6"></path></svg>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Built from source</h3>
 <p style="margin: 0; color: #B8C4CF; font-size: 16px">Registration, voting and sign-in run on a command-line wallet compiled from the official IceRoot SDK. No browser extension holds a key.</p>
 </div>
-<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219; display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Gives back to the code</h3>
 <p style="margin: 0; color: #B8C4CF; font-size: 16px">Upgrade and onboarding problems found on this node go upstream as reproducible issues with logs. <a href="https://github.com/iceroot-network/heartwood-core/issues/77">See #77–#82</a>.</p>
 </div>
-<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: #0D1219; display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path></svg>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">One operator, one seat</h3>
 <p style="margin: 0; color: #B8C4CF; font-size: 16px">darkmatter runs a single validator, per IceRoot’s independence statement. No hidden siblings.</p>
@@ -143,5 +145,153 @@ Active validator · IceRoot public testnet
 </footer>
 
 </div>
+<script>
+/* darkmatter: gravitational lensing background.
+   An invisible mass follows the pointer and bends the starlight behind it,
+   using the point-lens equation (theta = (b ± sqrt(b^2 + 4R^2)) / 2). */
+(function () {
+  var canvas = document.getElementById('lens');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var dpr = 1, W = 0, H = 0, R = 90, stars = [];
+  var mass = { x: 0, y: 0 }, target = { x: 0, y: 0 }, lastMove = -1e9, running = false, t0 = performance.now();
+
+  function seed(n) {
+    stars = [];
+    for (var i = 0; i < n; i++) {
+      var ice = Math.random() < 0.18;
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H * 1.6,          // taller than the screen, for scroll parallax
+        r: Math.random() < 0.92 ? 0.5 + Math.random() * 0.8 : 1.3 + Math.random() * 0.9,
+        a: 0.25 + Math.random() * 0.55,
+        tw: Math.random() * Math.PI * 2,
+        c: ice ? '125,227,244' : '220,230,240',
+        depth: 0.08 + Math.random() * 0.22     // parallax speed
+      });
+    }
+  }
+
+  var galaxies = [];
+  function seedGalaxies(n) {
+    galaxies = [];
+    for (var i = 0; i < n; i++) galaxies.push({
+      x: Math.random() * W, y: Math.random() * H * 1.6, r: 3 + Math.random() * 5,
+      e: 0.35 + Math.random() * 0.5, rot: Math.random() * Math.PI, a: 0.08 + Math.random() * 0.1,
+      c: Math.random() < 0.5 ? '160,190,255' : '255,214,170', depth: 0.05 + Math.random() * 0.1
+    });
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = Math.max(70, Math.min(W, H) * 0.15);
+    seed(Math.round(Math.min(1500, (W * H) / 950)));
+    seedGalaxies(Math.round(Math.min(40, (W * H) / 32000)));
+    if (!lastMoveSeen) { mass.x = target.x = W * 0.7; mass.y = target.y = H * 0.38; }
+    if (!running) draw(performance.now());
+  }
+  var lastMoveSeen = false;
+
+  function pointer(x, y) { target.x = x; target.y = y; lastMove = performance.now(); lastMoveSeen = true; start(); }
+  window.addEventListener('pointermove', function (e) { pointer(e.clientX, e.clientY); }, { passive: true });
+  window.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) pointer(t.clientX, t.clientY); }, { passive: true });
+
+  function draw(now) {
+    var t = (now - t0) / 1000;
+    var idle = now - lastMove > 4000;
+    if (idle && !(reduce && reduce.matches)) {          // drift on a slow orbit when nobody is moving
+      target.x = W * (0.5 + 0.28 * Math.sin(t * 0.11));
+      target.y = H * (0.45 + 0.22 * Math.sin(t * 0.17 + 1.3));
+    }
+    var k = idle ? 0.02 : 0.09;
+    mass.x += (target.x - mass.x) * k;
+    mass.y += (target.y - mass.y) * k;
+
+    ctx.clearRect(0, 0, W, H);
+    var scrollY = window.scrollY || 0, R2 = R * R, span = H * 1.6;
+
+    for (var j = 0; j < galaxies.length; j++) {
+      var gx = galaxies[j];
+      var gy = ((gx.y - scrollY * gx.depth) % span + span) % span - H * 0.3;
+      if (gy < -60 || gy > H + 60) continue;
+      var ddx = gx.x - mass.x, ddy = gy - mass.y, bb = Math.sqrt(ddx * ddx + ddy * ddy) || 0.001;
+      var vx = ddx / bb, vy = ddy / bb, rr = Math.sqrt(bb * bb + 4 * R2);
+      var uu = bb / R, AA = (uu * uu + 2) / (uu * Math.sqrt(uu * uu + 4));
+      var mP = Math.min((AA + 1) / 2, 5), mM = Math.min((AA - 1) / 2, 5);
+      galaxy(mass.x + vx * (bb + rr) / 2, mass.y + vy * (bb + rr) / 2, gx, mP, vx, vy);
+      if (mM > 0.05) galaxy(mass.x + vx * (bb - rr) / 2, mass.y + vy * (bb - rr) / 2, gx, mM, vx, vy);
+    }
+
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var sy = ((s.y - scrollY * s.depth) % span + span) % span - H * 0.3;
+      if (sy < -20 || sy > H + 20) continue;
+      var dx = s.x - mass.x, dy = sy - mass.y;
+      var b = Math.sqrt(dx * dx + dy * dy) || 0.001;
+      var ux = dx / b, uy = dy / b;
+      var root = Math.sqrt(b * b + 4 * R2);
+      var tp = (b + root) / 2, tm = (b - root) / 2;       // image distances (tm < 0: other side)
+      var u = b / R, A = (u * u + 2) / (u * Math.sqrt(u * u + 4)); // total magnification
+      var muP = Math.min((A + 1) / 2, 6), muM = Math.min((A - 1) / 2, 6);
+      var tw = 0.75 + 0.25 * Math.sin(t * 1.3 + s.tw);
+      var base = s.a * tw;
+
+      // primary image, stretched along the tangent as it nears the ring
+      var stretch = Math.min(1 + (muP - 1) * 2.2, 9);
+      dot(mass.x + ux * tp, mass.y + uy * tp, s.r * Math.min(Math.sqrt(muP), 1.8), stretch, ux, uy, s.c, Math.min(base * muP, 1));
+      // secondary image inside the ring: faint unless the star sits right behind the mass
+      if (muM > 0.04) dot(mass.x + ux * tm, mass.y + uy * tm, s.r * 0.9, Math.min(1 + muM * 2.2, 9), ux, uy, s.c, Math.min(base * muM, 0.9));
+    }
+
+    // the mass itself: no light, just a faint shadow and the hint of an Einstein ring
+    var g = ctx.createRadialGradient(mass.x, mass.y, 0, mass.x, mass.y, R * 0.75);
+    g.addColorStop(0, 'rgba(7,9,13,0.55)'); g.addColorStop(1, 'rgba(7,9,13,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mass.x, mass.y, R * 0.75, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(125,227,244,0.09)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(mass.x, mass.y, R, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // a faint galaxy: its own shape and tilt, smeared along the tangent into an arc near the ring
+  function galaxy(x, y, gx, mu, ux, uy) {
+    if (x < -60 || x > W + 60 || y < -60 || y > H + 60) return;
+    var a = Math.min(gx.a * mu, 0.55), s = Math.min(1 + (mu - 1) * 1.8, 8);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(uy, ux) + Math.PI / 2);
+    ctx.scale(s, 1 / Math.sqrt(s)); ctx.rotate(gx.rot - (Math.atan2(uy, ux) + Math.PI / 2) * (s > 1.5 ? 0 : 1));
+    var rg = ctx.createRadialGradient(0, 0, 0, 0, 0, gx.r);
+    rg.addColorStop(0, 'rgba(' + gx.c + ',' + a.toFixed(3) + ')'); rg.addColorStop(1, 'rgba(' + gx.c + ',0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.ellipse(0, 0, gx.r, gx.r * gx.e, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+
+  function dot(x, y, r, stretch, ux, uy, c, a) {
+    if (x < -10 || x > W + 10 || y < -10 || y > H + 10 || a < 0.02) return;
+    ctx.fillStyle = 'rgba(' + c + ',' + a.toFixed(3) + ')';
+    if (stretch < 1.15) { ctx.fillRect(x - r, y - r, r * 2, r * 2); return; }
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(uy, ux) + Math.PI / 2);
+    ctx.beginPath(); ctx.ellipse(0, 0, r * stretch, r * 0.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+
+  var raf = 0, quietFrames = 0;
+  function loop(now) {
+    draw(now);
+    var moving = Math.abs(target.x - mass.x) + Math.abs(target.y - mass.y) > 0.3;
+    if (reduce && reduce.matches && !moving) { quietFrames++; if (quietFrames > 2) { running = false; return; } }
+    raf = requestAnimationFrame(loop);
+  }
+  function start() { if (running || document.hidden) return; running = true; quietFrames = 0; raf = requestAnimationFrame(loop); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  window.addEventListener('resize', resize);
+  window.addEventListener('scroll', function () { if (!running) draw(performance.now()); }, { passive: true });
+  if (reduce && reduce.addEventListener) reduce.addEventListener('change', function () { start(); });
+  resize();
+  start();
+})();
+</script>
 </body>
 </html>
