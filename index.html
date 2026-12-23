@@ -61,7 +61,7 @@ Active validator · IceRoot public testnet
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
 <div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><div style="font-size: 14px; color: #8794A1">Rank</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">#18</div><div style="font-size: 14px; color: #8794A1">of 53 seats</div></div>
 <div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><div style="font-size: 14px; color: #8794A1">Voters</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">257</div><div style="font-size: 14px; color: #8794A1">565 ROOT vote weight</div></div>
-<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><div style="font-size: 14px; color: #8794A1">Forging</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">1 / round</div><div style="font-size: 14px; color: #8794A1">every assigned slot, 8 s blocks</div></div>
+<div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><div style="font-size: 14px; color: #8794A1">Forging</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">1 / round</div><div style="font-size: 14px; color: #8794A1">one assigned slot, 8 s blocks</div></div>
 <div style="padding: 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px)"><div style="font-size: 14px; color: #8794A1">Node</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">v0.2.0</div><div style="font-size: 14px; color: #8794A1">auto-updates to signed releases</div></div>
 </div>
 <div style="padding: 20px 24px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 6px">
@@ -87,23 +87,23 @@ Active validator · IceRoot public testnet
 <div style="max-width: 1160px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
 <h2 id="ops-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em">How darkmatter runs</h2>
-<p style="margin: 0; color: #B8C4CF">Boring by design. Every choice below exists to keep the slot signed and the keys out of reach.</p>
+<p style="margin: 0; color: #B8C4CF">Boring by design. Here is how the seat is run.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
 <div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Three keys, three jobs</h3>
-<p style="margin: 0; color: #B8C4CF; font-size: 16px">The account key never touches a server. The consensus key lives only in the forger, sealed with Argon2id. The relay holds just its node key.</p>
+<p style="margin: 0; color: #B8C4CF; font-size: 16px">The account, the forger and the relay each use their own key, and each key file is encrypted on disk. The relay never loads the key that signs blocks.</p>
 </div>
 <div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Updates within 30 minutes</h3>
-<p style="margin: 0; color: #B8C4CF; font-size: 16px">A timer installs each GPG-verified Heartwood release as soon as it ships, then restarts the relay and the forger in order, so no activation height slips by.</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Checks for updates every 30 minutes</h3>
+<p style="margin: 0; color: #B8C4CF; font-size: 16px">A timer looks for new Heartwood releases, checks the release signature, installs, then restarts the relay and the forger in order.</p>
 </div>
 <div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Watched, not hoped</h3>
-<p style="margin: 0; color: #B8C4CF; font-size: 16px">Health checks cover sync, finality lag, attestations, the last forged block, disk and clock. Restarts so far: zero.</p>
+<p style="margin: 0; color: #B8C4CF; font-size: 16px">One health check covers sync, finality lag, attestations, the last forged block, disk and clock.</p>
 </div>
 <div style="padding: 28px; border: 1px solid #1A2430; border-radius: 14px; background: rgba(13,18,25,0.82); backdrop-filter: blur(2px); display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DE3F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"></path><path d="M8 6l-6 6 6 6"></path></svg>
